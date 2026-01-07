@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: dubbo-triple-server
+server:
+  port: 1005
+  servlet:
+    context-path: /tripleServer
+dubbo:
+  application:
+    name: triple-server
+    qos-enable: false
+  registry:
+    address: nacos://127.0.0.1:8848
+  config-center:
+    parameters:
+      serialization: fastjson2
+  protocols:
+    tri:
+      name: tri
+      port: 50055   #??? gRPC ????
+  provider:
+    timeout: 3000

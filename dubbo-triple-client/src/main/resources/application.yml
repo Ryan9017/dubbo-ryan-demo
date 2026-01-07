@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: dubbo-triple-client
+
+server:
+  port: 1004
+  servlet:
+    context-path: /tri-client
+dubbo:
+  application:
+    name: triple-client
+    # 👇 关键：设置默认协议为 tri
+    protocol: tri
+    qos-enable: false
+  registry:
+    address: nacos://127.0.0.1:8848
+  #  service-discovery:
+  #    migration: FORCE_APPLICATION
+  metadata-report:
+    address: nacos://127.0.0.1:8848
+  config-center:
+    parameters:
+      serialization: fastjson2
+  #  protocols:
+  #    dubbo:
+  #      name: dubbo
+  #      port: 20884
+  #    tri:
+  #      name: tri
+  #      port: 50053
+  #      serialization: fastjson2  # ← 关键！避免 Hessian2
+  provider:
+    timeout: 3000
+
