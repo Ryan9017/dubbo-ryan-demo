@@ -34,7 +34,7 @@ public class GreeterGrpcService
                 HelloReply.newBuilder()
                         .setMessage("Hello " + request.getName())
                         .build();
-        log.info("=======================跨语言grpc server，tri协议调用");
+//        log.info("=======================跨语言grpc server，tri协议调用");
 
         responseObserver.onNext(reply);
         responseObserver.onCompleted();

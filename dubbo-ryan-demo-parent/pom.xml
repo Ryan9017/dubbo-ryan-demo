@@ -22,17 +22,21 @@
 		<spring-boot.version>3.5.9</spring-boot.version>
 		<spring-cloud.version>2025.0.0</spring-cloud.version>
 
-		<!-- Dubbo -->
-		<dubbo.version>3.2.10</dubbo.version>
+
 
 		<!-- Nacos -->
 		<nacos.version>2.2.3</nacos.version>
+
+		<!-- Dubbo -->
+		<dubbo.version>3.2.10</dubbo.version>
 
 		<!-- Protobuf -->
 		<protobuf.version>3.25.3</protobuf.version>
 		<grpc.version>1.63.0</grpc.version>
 
 		<lombok.version>1.18.32</lombok.version>
+
+		<nacos.client>2.2.3</nacos.client>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
@@ -60,6 +64,14 @@
 			<!--                <groupId>org.apache.dubbo</groupId>-->
 			<!--                <artifactId>dubbo-spring-boot-autoconfigure</artifactId>-->
 			<!--            </dependency>-->
+
+			<!-- Nacos Client（必须显式引入） -->
+			<dependency>
+				<groupId>com.alibaba.nacos</groupId>
+				<artifactId>nacos-client</artifactId>
+				<version>${nacos.client}</version>
+			</dependency>
+
 			<dependency>
 				<groupId>org.projectlombok</groupId>
 				<artifactId>lombok</artifactId>
